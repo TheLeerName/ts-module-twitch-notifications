@@ -1,21 +1,21 @@
 import Module from "./index.js";
-import type { Channel } from "./channel.js";
-import type { StreamGettingVOD, StreamLive } from "./stream.js";
+import type { UserState } from "./states/user.js";
+//import type { StreamGettingVOD, StreamLive } from "./stream.js";
 
 export default class Polling {
 	running = false;
 	delay = 5000;
 
 	runOrStop() {
-		const count = Array.from(Module.channels.values()).filter(c => c.enabled && c.stream.isLive()).length;
-		if (count > 0) this.run();
+		const users = this.getUsers();
+		if (users.length > 0) this.run(users);
 		else this.stop();
 	}
 
-	run() {
+	run(users?: UserState[]) {
 		if (this.running) return;
 		this.running = true;
-		setTimeout(() => this.poll(), this.delay);
+		setTimeout(() => this.poll(users), this.delay);
 	}
 
 	stop() {
@@ -23,12 +23,20 @@ export default class Polling {
 		this.running = false;
 	}
 
-	protected async poll() {
+	protected getUsers() {
+		return Array.from(Module.users.values()).filter(c => c.parent.isCached() && c.stream.isCached() && c.stream.live);
+	}
+
+	protected async poll(users?: UserState[]) {
 		if (!this.running) return;
 
+		users ??= this.getUsers();
+
 		// TODO: updateFromRequest for all channels in one axios request
-		let save = false;
-		for (const channel of Module.channels.values()) {
+		for (const user of users) {
+
+		}
+		/*for (const channel of Module.channels.values()) {
 			if (!channel.enabled) continue;
 			if (channel.stream.isLive()) {
 				const changedEntries = await channel.stream.updateFromRequest();
@@ -53,7 +61,7 @@ export default class Polling {
 			}
 		}
 		if (save)
-			Module.data.save();
+			Module.data.save();*/
 
 		setTimeout(() => this.poll(), this.delay);
 	}

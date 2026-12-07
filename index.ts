@@ -36,8 +36,6 @@ export class Module extends EventEmitter implements Core.IModule {
 
 	constructor() {
 		super();
-		//throw new Error("nope.");
-
 		Core.default.modules.setReadonlyFields(this, {core: Core.default});
 		this.core.modules.instances.delete(this);
 		this.core.modules.onInitialize<TwitchModule>(this, TWITCH_MODULE_NAME, "before", module => this.beforeTwitchInitialize(module));

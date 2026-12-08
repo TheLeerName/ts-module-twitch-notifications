@@ -85,7 +85,7 @@ export class Module extends EventEmitter implements Core.IModule {
 	}
 
 	protected async afterTwitchFirstTokenValidation() {
-		const query = "deepins02";
+		const query = "dmitry_lixxx";
 		process.stdout.write(`Getting user with query ${query}... `);
 		const counter = new Core.Counter();
 		const user = await this.users.fetchFromUsersSearchResult(await this.users.parent.search({query, first: 1}));

@@ -22,6 +22,7 @@ const TWITCH_MODULE_NAME = "twitch" as const;
 
 export class Module extends EventEmitter implements Core.IModule {
 	readonly name = "twitch-notifications" as const;
+	readonly doNotAutoAdd = true;
 	readonly data!: Data;
 	readonly core!: Core.Core;
 	readonly log!: Core.ModuleLogFunctions;
@@ -37,7 +38,6 @@ export class Module extends EventEmitter implements Core.IModule {
 	constructor() {
 		super();
 		Core.default.modules.setReadonlyFields(this, {core: Core.default});
-		this.core.modules.instances.delete(this);
 		this.core.modules.onInitialize<TwitchModule>(this, TWITCH_MODULE_NAME, "before", module => this.beforeTwitchInitialize(module));
 		this.core.modules.onInitialize<TwitchModule>(this, TWITCH_MODULE_NAME, "after", module => this.afterTwitchInitialize(module));
 	}
@@ -73,7 +73,7 @@ export class Module extends EventEmitter implements Core.IModule {
 
 	protected afterTwitchInitialize(twitch: TwitchModule | string) {
 		if (typeof twitch === "string") {
-			this.log.error("Module was disabled", {causedBy: `Module "${TWITCH_MODULE_NAME}" returned error on initializing`});
+			//this.log.error(`Initializing module failed`, {causedBy: `Module "${TWITCH_MODULE_NAME}" returned error on initializing`});
 			this.core.modules.instances.delete(this);
 		}
 	}

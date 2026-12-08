@@ -90,7 +90,7 @@ export class Module extends EventEmitter implements Core.IModule {
 		const counter = new Core.Counter();
 		const user = await this.users.fetchFromUsersSearchResult(await this.users.parent.search({query, first: 1}));
 
-		if (!user.parent.isUnavailable()) {
+		if (!user.parent.isAvailable()) {
 			console.log(`User not found!`);
 			return;
 		}

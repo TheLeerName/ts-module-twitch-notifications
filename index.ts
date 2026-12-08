@@ -73,7 +73,7 @@ export class Module extends EventEmitter implements Core.IModule {
 
 	protected afterTwitchInitialize(twitch: TwitchModule | string) {
 		if (typeof twitch === "string") {
-			this.log.error("Module was disabled", {error: `Module "${TWITCH_MODULE_NAME}" returned error on initializing`});
+			this.log.error("Module was disabled", {causedBy: `Module "${TWITCH_MODULE_NAME}" returned error on initializing`});
 			this.core.modules.instances.delete(this);
 		}
 	}
